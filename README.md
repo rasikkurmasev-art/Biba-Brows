@@ -1,1 +1,4 @@
-# Biba-Brows
+# BIBA BROWS
+
+Статический сайт студии перманентного макияжа (Астана). Весь контент — в объекте `DATA` в `index.html`, фото — в `img/`.
+Открыть `index.html` в браузере или выложить на GitHub Pages/Netlify.
