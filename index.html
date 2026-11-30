@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BIBA BROWS — твоя красота в деталях</title>
+<title>BIBA BROWS — перманентный макияж в Астане</title>
+<meta name="description" content="BIBA BROWS — студия красоты в Астане: перманентный макияж бровей, губ и век, удаление татуажа, ламинирование. Рейтинг 5,0 в 2ГИС. Запись онлайн.">
+<meta name="theme-color" content="#F5EFE8">
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="BIBA BROWS — перманентный макияж в Астане">
+<meta property="og:description" content="Брови, губы, веки, удаление татуажа. Рейтинг 5,0 в 2ГИС. Запись онлайн.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F5EFE8'/%3E%3Cpath d='M10 40Q22 18 34 26M54 40Q42 18 30 26' fill='none' stroke='%23D8A9AD' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BeautySalon","name":"BIBA BROWS","telephone":"+77771755323","priceRange":"₸₸","address":{"@type":"PostalAddress","streetAddress":"улица Анет баба, 6","addressLocality":"Астана","addressCountry":"KZ"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"11:00","closes":"19:00"}],"sameAs":["https://www.instagram.com/biba_pmu/","https://2gis.kz/astana/firm/70000001063780409"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"44"}}</script>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F5EFE8;--cream:#FBF7F2;--rose:#E8C9C8;--accent:#D8A9AD;--ink:#493B36;--muted:#7d6c65;--line:#e3d6cb;
@@ -93,6 +101,10 @@ nav a.cur{color:var(--accent)}
 .hero>div>*{opacity:0;animation:up 1.3s cubic-bezier(.22,.61,.36,1) forwards}
 .hero>div>:nth-child(2){animation-delay:.15s}.hero>div>:nth-child(3){animation-delay:.3s}.hero>div>:nth-child(4){animation-delay:.45s}.hero>div>:nth-child(5){animation-delay:.6s}.hero>div>:nth-child(6){animation-delay:.75s}.hero>div>:nth-child(7){animation-delay:.9s}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero>div>*{opacity:1;animation:none}.page.on{animation:none}}
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;padding:13px 20px;border-radius:999px;background:#25D366;color:#fff;text-decoration:none;font-size:14px;letter-spacing:.06em;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
+.map{width:100%;height:300px;border:0;border-radius:22px;margin:0 0 20px}
+.faq{max-width:720px;margin:0 auto}.faq details{border-bottom:1px solid var(--line);padding:16px 0}.faq summary{cursor:pointer;font:500 22px "Cormorant Garamond",serif}.faq p{margin:10px 0 0;color:var(--muted);font-size:15.5px}
+.consent{display:flex!important;grid-template-columns:none;gap:10px!important;align-items:flex-start;font-size:13px!important;color:var(--muted)}.consent input{width:auto;margin-top:4px}
 </style>
 </head>
 <body>
@@ -111,6 +123,7 @@ nav a.cur{color:var(--accent)}
   <section id="master"><div class="wrap split"><figure class="mphoto rv" id="mphotoWrap" hidden><img id="mphoto" alt="Рабочее место мастера BIBA BROWS"></figure><div class="rv"><p class="eyebrow">Главный мастер</p><h2 id="mName"></h2><p class="role" id="mRole"></p><p id="mText"></p></div></div></section>
   <section class="alt" id="doing"><div class="wrap"><h2 class="rv">Чем занимается студия</h2><div class="rule"></div><p class="lead" id="salonLead"></p><div class="grid" id="doGrid"></div></div></section>
   <section id="why"><div class="wrap"><h2 class="rv">Почему выбирают BIBA BROWS</h2><div class="rule"></div><div class="grid" id="whyGrid"></div></div></section>
+  <section id="faqSec"><div class="wrap"><h2 class="rv">Частые вопросы</h2><div class="rule"></div><div class="faq" id="faq"></div></div></section>
   <section class="alt"><div class="wrap"><div class="qgrid" id="quick"></div><div class="cta" style="margin-top:34px"><a class="btn" href="#booking">Записаться</a></div></div></section>
 </div>
 <section class="page" id="p-prices"><div class="wrap"><h2>Услуги и цены</h2><div class="rule"></div><div class="grid" id="serviceGrid"></div><div class="cta" style="margin-top:36px"><a class="btn" href="#booking">Записаться</a></div></div></section>
@@ -120,19 +133,22 @@ nav a.cur{color:var(--accent)}
 <section class="page" id="p-booking"><div class="wrap"><h2>Запись и контакты</h2><div class="rule"></div>
   <form class="form" id="bookForm">
     <label>Имя<input name="name" required autocomplete="name"></label>
-    <label>Телефон<input name="phone" type="tel" required autocomplete="tel" placeholder="+7"></label>
+    <label>Телефон<input name="phone" type="tel" required autocomplete="tel" placeholder="+7 777 000-00-00" pattern="[+]?[0-9 ()\-]{10,18}" title="Например: +7 777 000-00-00"></label>
     <label>Услуга<span id="svcWrap"></span></label>
-    <div class="two"><label>Дата<input name="date" type="date"></label><label>Время<input name="time" type="time"></label></div>
+    <div class="two"><label>Дата<input name="date" type="date" id="fDate"></label><label>Время (11:00–19:00)<input name="time" type="time" min="11:00" max="19:00" step="900"></label></div>
     <label>Комментарий<textarea name="note" rows="2"></textarea></label>
+    <label class="consent"><input type="checkbox" required> Согласен(на) на обработку персональных данных для записи на процедуру</label>
     <div class="send" id="sendRow"></div>
     <label>Текст заявки (если чат не открылся — скопируйте и отправьте на номер вручную)<textarea id="msgPreview" rows="6" readonly></textarea></label>
     <p class="note" id="formNote"></p>
   </form>
+  <iframe class="map" id="mapFrame" title="Карта: BIBA BROWS" loading="lazy" hidden></iframe>
   <div class="contact" id="contactList"></div>
   <div class="socials" id="bookSocial"></div>
 </div></section>
 </main>
 <footer><div class="wrap">© <span id="yr"></span> BIBA BROWS</div></footer>
+<a class="wa" id="waFloat" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a>
 <div id="info" role="dialog" aria-modal="true" aria-label="О процедурах"><div class="ibox"><button class="iclose" aria-label="Закрыть">×</button><div id="infoBody"></div></div></div>
 <div id="lb" role="dialog" aria-label="Просмотр фото"><button aria-label="Закрыть">×</button><img alt=""></div>
 
@@ -231,6 +247,12 @@ $("galGrid").onclick = e => { const b = e.target.closest("button"); if (b) { lbi
 lb.onclick = () => lb.classList.remove("on");
 addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("on"); });
 $("yr").textContent = new Date().getFullYear();
+$("fDate").min = new Date().toISOString().slice(0,10);
+if (D.whatsapp) { const w = $("waFloat"); w.hidden = false; w.href = "https://wa.me/"+dg(D.whatsapp)+"?text="+encodeURIComponent("Здравствуйте! Хочу записаться в BIBA BROWS."); }
+if (D.address) { const m = $("mapFrame"); m.hidden = false; m.src = "https://maps.google.com/maps?q="+encodeURIComponent(D.address)+"&output=embed"; }
+const FAQ = [["Больно ли делать перманентный макияж?","Обычно процедуру проводят с обезболиванием, поэтому большинство клиентов переносят её комфортно. Ощущения индивидуальны — мастер подскажет на консультации."],["Сколько держится результат?","Срок зависит от типа кожи, зоны и ухода. Для поддержания цвета обычно делают коррекцию — подробности уточняйте у мастера."],["Как проходит заживление?","В первые дни зона может быть чувствительной, затем образуются корочки. Мастер даёт подробные рекомендации по уходу после процедуры."],["Есть ли противопоказания?","Да, например беременность, кожные заболевания в зоне процедуры и другие. Список уточняйте у мастера до записи."],["Как записаться?","Заполните форму на странице «Запись» или напишите в WhatsApp — мастер подтвердит время."]];
+if (FAQ.length) $("faq").innerHTML = FAQ.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join(""); else $("faqSec").hidden = true;
+
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const t = e.target; t.classList.add("in"); io.unobserve(t); setTimeout(() => { t.classList.add("done"); t.style.transitionDelay = "0s"; }, 1600 + parseFloat(t.style.transitionDelay || 0) * 1000); } }), {threshold:.12});
 document.querySelectorAll(".rv").forEach(el => { const sib = [...el.parentElement.children].filter(c => c.classList.contains("rv")); el.style.transitionDelay = Math.min(sib.indexOf(el), 5) * 0.14 + "s"; io.observe(el); });
 </script>
