@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://biba-brows.vercel.app/sitemap.xml
